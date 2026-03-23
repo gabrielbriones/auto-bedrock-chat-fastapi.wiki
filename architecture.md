@@ -96,11 +96,12 @@ Optional RAG Components:
 
 ## Supported Models
 
-| Model Family | Example Model ID |
-|--------------|-----------------|
-| Claude 4.x | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` |
-| Claude 3.x | `us.anthropic.claude-3-5-sonnet-20241022-v2:0` |
-| Llama | `meta.llama3-8b-instruct-v1:0` |
-| Titan | `amazon.titan-text-express-v1` |
+| Model Family | Example Model ID | Parser |
+|--------------|-----------------|--------|
+| Claude 4.x | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | `ClaudeParser` |
+| Claude 3.x | `us.anthropic.claude-3-5-sonnet-20241022-v2:0` | `ClaudeParser` |
+| GPT OSS (via Bedrock) | `openai.gpt-oss-*` | `GPTParser` |
+| Llama | `meta.llama3-8b-instruct-v1:0` | `LlamaParser` |
+| Titan | `amazon.titan-text-express-v1` | `ClaudeParser` (default) |
 
-Model-specific parsing is handled by the `parsers/` subpackage.
+Model routing is based on the `model_id` prefix. Unknown models fall back to `ClaudeParser`. Model-specific parsing is handled by the `parsers/` subpackage.
