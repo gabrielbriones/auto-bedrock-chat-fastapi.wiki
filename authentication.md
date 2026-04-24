@@ -27,7 +27,9 @@ bedrock_chat = add_bedrock_chat(
     app,
     enable_tool_auth=True,
     # Optionally restrict which auth types are accepted:
-    supported_auth_types=["bearer_token", "api_key"]
+    supported_auth_types=["bearer_token", "api_key"],
+    # Optionally pre-select an auth type in the UI modal:
+    default_auth_type="bearer_token",
 )
 ```
 
@@ -87,6 +89,7 @@ Adds a custom header (default `X-API-Key`) to all requests. The header name is c
 ```
 
 The plugin automatically:
+
 - Requests an access token from `token_url`
 - Caches the token until it expires
 - Refreshes automatically before expiry
@@ -173,30 +176,34 @@ asyncio.run(chat_with_auth())
 ## JavaScript WebSocket Example
 
 ```javascript
-const ws = new WebSocket('ws://localhost:8000/bedrock-chat/ws');
+const ws = new WebSocket("ws://localhost:8000/bedrock-chat/ws");
 
 ws.onopen = () => {
   // Authenticate first
-  ws.send(JSON.stringify({
-    type: 'auth',
-    auth_type: 'bearer_token',
-    token: 'your-api-token'
-  }));
+  ws.send(
+    JSON.stringify({
+      type: "auth",
+      auth_type: "bearer_token",
+      token: "your-api-token",
+    }),
+  );
 };
 
 ws.onmessage = (event) => {
   const msg = JSON.parse(event.data);
 
-  if (msg.type === 'auth_response' && msg.success) {
+  if (msg.type === "auth_response" && msg.success) {
     // Now send a chat message
-    ws.send(JSON.stringify({
-      type: 'chat',
-      message: 'Show me all products under $50'
-    }));
+    ws.send(
+      JSON.stringify({
+        type: "chat",
+        message: "Show me all products under $50",
+      }),
+    );
   }
 
-  if (msg.type === 'ai_response') {
-    console.log('AI:', msg.message);
+  if (msg.type === "ai_response") {
+    console.log("AI:", msg.message);
   }
 };
 ```
@@ -205,18 +212,20 @@ ws.onmessage = (event) => {
 
 ## Supported Auth Types Reference
 
-| Type | Header Added | Use Case |
-|------|-------------|----------|
-| `bearer_token` | `Authorization: Bearer <token>` | Modern APIs, JWTs |
-| `basic_auth` | `Authorization: Basic <encoded>` | Legacy systems |
-| `api_key` | `<custom-header>: <key>` | Simple API keys |
-| `oauth2` | `Authorization: Bearer <access-token>` | Enterprise, token endpoint |
-| `custom` | Any custom headers | Proprietary schemes |
+| Type           | Header Added                           | Use Case                   |
+| -------------- | -------------------------------------- | -------------------------- |
+| `bearer_token` | `Authorization: Bearer <token>`        | Modern APIs, JWTs          |
+| `basic_auth`   | `Authorization: Basic <encoded>`       | Legacy systems             |
+| `api_key`      | `<custom-header>: <key>`               | Simple API keys            |
+| `oauth2`       | `Authorization: Bearer <access-token>` | Enterprise, token endpoint |
+| `sso`          | `Authorization: Bearer <access-token>` | SSO via Identity Provider  |
+| `custom`       | Any custom headers                     | Proprietary schemes        |
 
 ---
 
 ## See Also
 
+- [SSO (Single Sign-On)](sso.md) — OAuth2/OIDC SSO for automatic authentication via Identity Providers
 - [FastAPI Plugin Integration](fastapi-plugin.md)
 - [WebSocket Client](websocket-client.md) — client script with all auth examples
 - [Configuration](configuration.md) — `enable_tool_auth`, `supported_auth_types`

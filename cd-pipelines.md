@@ -2,16 +2,17 @@
 
 The project uses GitHub Actions for continuous delivery. Two workflows handle deployment:
 
-| Workflow | File | Purpose |
-|----------|------|---------|
+| Workflow        | File                | Purpose                                      |
+| --------------- | ------------------- | -------------------------------------------- |
 | Build & Publish | `build-publish.yml` | Build package, Docker image, publish to PyPI |
-| Deploy | `deploy.yml` | Deploy to staging or production environments |
+| Deploy          | `deploy.yml`        | Deploy to staging or production environments |
 
 ---
 
 ## Build & Publish Workflow (`build-publish.yml`)
 
 **Triggers:**
+
 - Push to `main` branch
 - Any `v*` tag (e.g., `v1.2.3`)
 - Manual via `workflow_dispatch`
@@ -57,6 +58,7 @@ git push origin v1.0.0
 ```
 
 Once released, users can install via:
+
 ```bash
 pip install auto-bedrock-chat-fastapi
 ```
@@ -70,6 +72,7 @@ Only runs on version tags. Automatically generates release notes from commits an
 ## Deploy Workflow (`deploy.yml`)
 
 **Triggers:**
+
 - Push to `main` or any `v*` tag (production)
 - Push to `dev` or `develop` branch (staging)
 - Manual via `workflow_dispatch`
@@ -85,6 +88,7 @@ environment:
 ```
 
 Steps:
+
 1. Build Docker image
 2. Export image to tarball
 3. Deploy to staging host via SSH (configure `STAGING_HOST`, `STAGING_USER`, `STAGING_KEY` secrets)
@@ -100,6 +104,7 @@ environment:
 ```
 
 Steps:
+
 1. Build Docker image tagged with `github.ref_name`
 2. Deploy to production host via SSH (configure `PROD_HOST`, `PROD_USER`, `PROD_KEY` secrets)
 3. Create and update GitHub deployment record
@@ -108,16 +113,16 @@ Steps:
 
 ## Required Secrets
 
-| Secret | Workflow | Description |
-|--------|----------|-------------|
-| `PYPI_API_TOKEN` | build-publish | PyPI publish token |
-| `STAGING_HOST` | deploy | Staging server hostname |
-| `STAGING_USER` | deploy | Staging SSH user |
-| `STAGING_KEY` | deploy | Staging SSH private key |
-| `PROD_HOST` | deploy | Production server hostname |
-| `PROD_USER` | deploy | Production SSH user |
-| `PROD_KEY` | deploy | Production SSH private key |
-| `GITHUB_TOKEN` | build-publish | Auto-provided by GitHub Actions |
+| Secret           | Workflow      | Description                     |
+| ---------------- | ------------- | ------------------------------- |
+| `PYPI_API_TOKEN` | build-publish | PyPI publish token              |
+| `STAGING_HOST`   | deploy        | Staging server hostname         |
+| `STAGING_USER`   | deploy        | Staging SSH user                |
+| `STAGING_KEY`    | deploy        | Staging SSH private key         |
+| `PROD_HOST`      | deploy        | Production server hostname      |
+| `PROD_USER`      | deploy        | Production SSH user             |
+| `PROD_KEY`       | deploy        | Production SSH private key      |
+| `GITHUB_TOKEN`   | build-publish | Auto-provided by GitHub Actions |
 
 Set secrets in: **Repository → Settings → Secrets and variables → Actions**
 

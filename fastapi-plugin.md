@@ -43,14 +43,14 @@ bedrock_chat = add_bedrock_chat(
 
 That's it. The plugin registers:
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /bedrock-chat/health` | Health check |
-| `POST /bedrock-chat/chat` | REST chat endpoint |
-| `WS /bedrock-chat/ws` | WebSocket chat |
-| `GET /bedrock-chat/ui` | Built-in Chat UI (if enabled) |
+| Endpoint                             | Description                      |
+| ------------------------------------ | -------------------------------- |
+| `GET /bedrock-chat/health`           | Health check                     |
+| `POST /bedrock-chat/chat`            | REST chat endpoint               |
+| `WS /bedrock-chat/ws`                | WebSocket chat                   |
+| `GET /bedrock-chat/ui`               | Built-in Chat UI (if enabled)    |
 | `POST /bedrock-chat/semantic-search` | RAG semantic search (if enabled) |
-| `POST /bedrock-chat/verify-auth` | Auth verification endpoint |
+| `POST /bedrock-chat/verify-auth`     | Auth verification endpoint       |
 
 ---
 
@@ -141,9 +141,11 @@ bedrock_chat = add_bedrock_chat(
 ```
 
 The client authenticates once via WebSocket:
+
 ```json
 { "type": "auth", "auth_type": "bearer_token", "token": "your-token" }
 ```
+
 All subsequent AI tool calls to `/secure-data` will include `Authorization: Bearer your-token`.
 
 ---

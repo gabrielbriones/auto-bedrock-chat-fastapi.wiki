@@ -63,22 +63,22 @@ Optional RAG Components:
 
 ## Key Modules
 
-| Module | Role |
-|--------|------|
-| `plugin.py` | Entry point — `add_bedrock_chat()` and `create_fastapi_with_bedrock_chat()` |
-| `config.py` | `ChatConfig` — all settings via Pydantic + `.env` |
-| `defaults.py` | Centralized default values (thresholds, timeouts, ratios) |
-| `websocket_handler.py` | WebSocket connection management, message routing |
-| `chat_manager.py` | LLM conversation orchestration loop |
-| `bedrock_client.py` | Amazon Bedrock API client with retries and model parsers |
-| `tool_manager.py` | Converts OpenAPI spec to AI tools; executes tool calls |
-| `auth_handler.py` | Authentication types and credential management |
-| `session_manager.py` | In-memory session lifecycle management |
-| `message_preprocessor.py` | Two-stage token budget management (truncation + summarization) |
-| `content_crawler.py` | Web and local file crawler for RAG knowledge base |
-| `embedding_pipeline.py` | Text chunking and Bedrock Titan embedding generation |
-| `vector_db.py` | SQLite-vec vector store for semantic search |
-| `parsers/` | Per-model request/response parsers (Claude, GPT, Llama) |
+| Module                    | Role                                                                        |
+| ------------------------- | --------------------------------------------------------------------------- |
+| `plugin.py`               | Entry point — `add_bedrock_chat()` and `create_fastapi_with_bedrock_chat()` |
+| `config.py`               | `ChatConfig` — all settings via Pydantic + `.env`                           |
+| `defaults.py`             | Centralized default values (thresholds, timeouts, ratios)                   |
+| `websocket_handler.py`    | WebSocket connection management, message routing                            |
+| `chat_manager.py`         | LLM conversation orchestration loop                                         |
+| `bedrock_client.py`       | Amazon Bedrock API client with retries and model parsers                    |
+| `tool_manager.py`         | Converts OpenAPI spec to AI tools; executes tool calls                      |
+| `auth_handler.py`         | Authentication types and credential management                              |
+| `session_manager.py`      | In-memory session lifecycle management                                      |
+| `message_preprocessor.py` | Two-stage token budget management (truncation + summarization)              |
+| `content_crawler.py`      | Web and local file crawler for RAG knowledge base                           |
+| `embedding_pipeline.py`   | Text chunking and Bedrock Titan embedding generation                        |
+| `vector_db.py`            | SQLite-vec vector store for semantic search                                 |
+| `parsers/`                | Per-model request/response parsers (Claude, GPT, Llama)                     |
 
 ---
 
@@ -96,12 +96,12 @@ Optional RAG Components:
 
 ## Supported Models
 
-| Model Family | Example Model ID | Parser |
-|--------------|-----------------|--------|
-| Claude 4.x | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | `ClaudeParser` |
-| Claude 3.x | `us.anthropic.claude-3-5-sonnet-20241022-v2:0` | `ClaudeParser` |
-| GPT OSS (via Bedrock) | `openai.gpt-oss-*` | `GPTParser` |
-| Llama | `meta.llama3-8b-instruct-v1:0` | `LlamaParser` |
-| Titan | `amazon.titan-text-express-v1` | `ClaudeParser` (default) |
+| Model Family          | Example Model ID                               | Parser                   |
+| --------------------- | ---------------------------------------------- | ------------------------ |
+| Claude 4.x            | `us.anthropic.claude-sonnet-4-5-20250929-v1:0` | `ClaudeParser`           |
+| Claude 3.x            | `us.anthropic.claude-3-5-sonnet-20241022-v2:0` | `ClaudeParser`           |
+| GPT OSS (via Bedrock) | `openai.gpt-oss-*`                             | `GPTParser`              |
+| Llama                 | `meta.llama3-8b-instruct-v1:0`                 | `LlamaParser`            |
+| Titan                 | `amazon.titan-text-express-v1`                 | `ClaudeParser` (default) |
 
 Model routing is based on the `model_id` prefix. Unknown models fall back to `ClaudeParser`. Model-specific parsing is handled by the `parsers/` subpackage.

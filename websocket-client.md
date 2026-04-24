@@ -76,14 +76,14 @@ python interactive.py \
 
 Once connected, type any of these commands:
 
-| Command | Description |
-|---------|-------------|
-| `<message>` | Send a chat message |
-| `/history` | Retrieve conversation history |
-| `/clear` | Clear conversation history |
-| `/ping` | Test connection |
-| `/logout` | Log out |
-| `/quit` | Disconnect and exit |
+| Command     | Description                   |
+| ----------- | ----------------------------- |
+| `<message>` | Send a chat message           |
+| `/history`  | Retrieve conversation history |
+| `/clear`    | Clear conversation history    |
+| `/ping`     | Test connection               |
+| `/logout`   | Log out                       |
+| `/quit`     | Disconnect and exit           |
 
 ---
 
@@ -148,11 +148,13 @@ client = WebSocketChatClient(
 ### Messages You Send
 
 **Chat message:**
+
 ```json
 { "type": "chat", "message": "Your question here" }
 ```
 
 **Authenticate session:**
+
 ```json
 { "type": "auth", "auth_type": "bearer_token", "token": "your-token" }
 { "type": "auth", "auth_type": "api_key", "api_key": "key", "api_key_header": "X-API-Key" }
@@ -161,6 +163,7 @@ client = WebSocketChatClient(
 ```
 
 **Other commands:**
+
 ```json
 { "type": "ping" }
 { "type": "get_history" }
@@ -171,6 +174,7 @@ client = WebSocketChatClient(
 ### Messages You Receive
 
 **Connection established:**
+
 ```json
 {
   "type": "connection_established",
@@ -181,6 +185,7 @@ client = WebSocketChatClient(
 ```
 
 **AI response:**
+
 ```json
 {
   "type": "ai_response",
@@ -192,16 +197,19 @@ client = WebSocketChatClient(
 ```
 
 **Typing indicator:**
+
 ```json
 { "type": "typing", "message": "AI is thinking...", "timestamp": "..." }
 ```
 
 **Auth response:**
+
 ```json
 { "type": "auth_response", "success": true, "message": "Authentication successful" }
 ```
 
 **Error:**
+
 ```json
 { "type": "error", "message": "Error description" }
 ```
@@ -210,11 +218,11 @@ client = WebSocketChatClient(
 
 ## Connection Options
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| `--url` | `ws://localhost:8000/bedrock-chat/ws` | WebSocket endpoint |
-| `--auth` | `none` | Auth type: `none`, `bearer`, `api_key`, `basic`, `oauth2` |
-| `--demo` | `false` | Run demo mode (non-interactive) |
+| Option   | Default                               | Description                                               |
+| -------- | ------------------------------------- | --------------------------------------------------------- |
+| `--url`  | `ws://localhost:8000/bedrock-chat/ws` | WebSocket endpoint                                        |
+| `--auth` | `none`                                | Auth type: `none`, `bearer`, `api_key`, `basic`, `oauth2` |
+| `--demo` | `false`                               | Run demo mode (non-interactive)                           |
 
 ---
 

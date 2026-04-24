@@ -26,18 +26,19 @@ Open your browser to `http://localhost:8000/bedrock-chat/ui`.
 - **Conversation history** — persists within the session
 - **Authentication modal** — UI for providing credentials (bearer token, API key, basic auth, OAuth2)
 - **Session management** — clear history, ping, logout
+- **Preset prompt buttons** — one-click buttons that send pre-defined prompts; see [Preset Prompts](preset-prompts.md)
 
 ---
 
 ## Endpoints Registered by the Plugin
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/bedrock-chat/ui` | Serves the chat HTML page |
-| `WS` | `/bedrock-chat/ws` | WebSocket chat connection |
-| `POST` | `/bedrock-chat/chat` | REST chat (non-streaming) |
-| `GET` | `/bedrock-chat/health` | Plugin health check |
-| `POST` | `/bedrock-chat/verify-auth` | Test auth credentials |
+| Method | Path                            | Description                        |
+| ------ | ------------------------------- | ---------------------------------- |
+| `GET`  | `/bedrock-chat/ui`              | Serves the chat HTML page          |
+| `WS`   | `/bedrock-chat/ws`              | WebSocket chat connection          |
+| `POST` | `/bedrock-chat/chat`            | REST chat (non-streaming)          |
+| `GET`  | `/bedrock-chat/health`          | Plugin health check                |
+| `POST` | `/bedrock-chat/verify-auth`     | Test auth credentials              |
 | `POST` | `/bedrock-chat/semantic-search` | RAG semantic search (when enabled) |
 
 All paths are configurable. Example with custom paths:
@@ -58,12 +59,14 @@ bedrock_chat = add_bedrock_chat(
 The UI shows an **authentication modal** when `enable_tool_auth=True`. Users can log in before chatting.
 
 To use auth in the UI:
+
 1. Enable tool auth in the plugin: `add_bedrock_chat(app, enable_tool_auth=True)`
 2. Open the chat UI and click the **Login** button
 3. Select auth type and enter credentials
 4. All tool calls made by the AI will automatically include those credentials
 
 The auth credentials are sent once as a WebSocket message:
+
 ```json
 {
   "type": "auth",
@@ -79,10 +82,12 @@ See [Authentication](authentication.md) for all supported auth types.
 ## UI Customization
 
 The UI templates are in `auto_bedrock_chat_fastapi/templates/`:
+
 - `chat.html` — main chat interface
 - `auth_modal.html` — authentication modal
 
 Static assets are in `auto_bedrock_chat_fastapi/static/`:
+
 - `styles.css` — UI styles
 - `chat-client.js` — WebSocket client logic
 - `auth.js` — authentication handling
@@ -101,6 +106,7 @@ bedrock_chat = add_bedrock_chat(app, enable_ui=False)
 ```
 
 Or via `.env`:
+
 ```
 BEDROCK_ENABLE_UI=false
 ```

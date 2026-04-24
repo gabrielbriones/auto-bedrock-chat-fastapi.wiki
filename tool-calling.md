@@ -12,7 +12,7 @@ The plugin automatically converts your API's OpenAPI specification into AI-calla
 OpenAPI Operation → Tool Description
 ─────────────────────────────────────
 operationId       → tool name
-summary           → tool description  
+summary           → tool description
 parameters        → tool input schema
 requestBody       → tool input schema
 responses         → tool result format
@@ -88,6 +88,7 @@ User: "Order 2 Wireless Headphones for user john@example.com"
 ```
 
 Configurable via:
+
 ```python
 add_bedrock_chat(app, max_tool_call_rounds=10, max_tool_calls=10)
 ```
@@ -135,6 +136,7 @@ add_bedrock_chat(app, enable_tool_auth=True)
 ```
 
 Client sends:
+
 ```json
 { "type": "auth", "auth_type": "bearer_token", "token": "your-token" }
 ```
@@ -162,6 +164,7 @@ async def search_products(q: str, limit: int = 10):
 ```
 
 **Tips:**
+
 - Use `summary` for the tool name (keep it short)
 - Use `description` to explain when and how to use the tool
 - Use Pydantic `Field(description=...)` for parameter hints

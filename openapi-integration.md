@@ -37,23 +37,24 @@ npm install swagger-jsdoc swagger-ui-express
 
 ```javascript
 // server.js
-const swaggerJsdoc = require('swagger-jsdoc');
-const fs = require('fs');
+const swaggerJsdoc = require("swagger-jsdoc");
+const fs = require("fs");
 
 const options = {
   definition: {
-    openapi: '3.0.0',
-    info: { title: 'My Express API', version: '1.0.0' },
-    servers: [{ url: 'http://localhost:3000' }]
+    openapi: "3.0.0",
+    info: { title: "My Express API", version: "1.0.0" },
+    servers: [{ url: "http://localhost:3000" }],
   },
-  apis: ['./routes/*.js']
+  apis: ["./routes/*.js"],
 };
 
 const spec = swaggerJsdoc(options);
-fs.writeFileSync('api_spec.json', JSON.stringify(spec, null, 2));
+fs.writeFileSync("api_spec.json", JSON.stringify(spec, null, 2));
 ```
 
 Or use the helper script:
+
 ```bash
 node examples/expressjs/generate-spec.js
 ```
@@ -102,6 +103,7 @@ bedrock_chat = add_bedrock_chat(
 ```
 
 Popular spec generators:
+
 - Flask: `flask-restx`, `flasgger`
 - Django: `drf-spectacular`
 - Spring Boot: `springdoc-openapi`
@@ -130,12 +132,12 @@ tools_desc = generator.generate_tools_desc()
 
 ## Supported Spec Formats
 
-| Format | Support |
-|--------|---------|
-| OpenAPI 3.0 JSON | ✅ |
-| OpenAPI 3.1 JSON | ✅ |
-| OpenAPI 3.0 YAML | ✅ |
-| Swagger 2.0 | ⚠️ Partial (path/method parsing) |
+| Format           | Support                          |
+| ---------------- | -------------------------------- |
+| OpenAPI 3.0 JSON | ✅                               |
+| OpenAPI 3.1 JSON | ✅                               |
+| OpenAPI 3.0 YAML | ✅                               |
+| Swagger 2.0      | ⚠️ Partial (path/method parsing) |
 
 ---
 

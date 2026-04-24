@@ -6,11 +6,11 @@ The project uses GitHub Actions for continuous integration. All workflows are de
 
 ## Workflows Overview
 
-| Workflow | File | Trigger | Purpose |
-|----------|------|---------|---------|
-| Tests | `tests.yml` | Push/PR to main, dev, develop | Run unit tests across Python versions |
-| Code Quality | `code-quality.yml` | Push/PR to main, dev, develop | Linting, formatting, security |
-| Build & Publish | `build-publish.yml` | Push to main, tags | Build package and publish |
+| Workflow        | File                | Trigger                       | Purpose                               |
+| --------------- | ------------------- | ----------------------------- | ------------------------------------- |
+| Tests           | `tests.yml`         | Push/PR to main, dev, develop | Run unit tests across Python versions |
+| Code Quality    | `code-quality.yml`  | Push/PR to main, dev, develop | Linting, formatting, security         |
+| Build & Publish | `build-publish.yml` | Push to main, tags            | Build package and publish             |
 
 ---
 
@@ -23,6 +23,7 @@ Runs automated tests across the supported Python version matrix.
 **Matrix:** Python 3.9, 3.10, 3.11, 3.12
 
 **What it does:**
+
 - Installs Poetry and dependencies
 - Runs `pytest tests/` with coverage reporting
 - Uploads coverage XML and badge artifacts
@@ -62,12 +63,12 @@ Enforces code standards and performs security analysis.
 
 ### Lint Job
 
-| Tool | Command | Purpose |
-|------|---------|---------|
-| Black | `black --check --diff` | Code formatting |
-| isort | `isort --check-only --profile black` | Import sorting |
-| Flake8 | `flake8 --max-line-length=120` | Style guide |
-| mypy | `mypy auto_bedrock_chat_fastapi/` | Type checking (non-blocking) |
+| Tool   | Command                              | Purpose                      |
+| ------ | ------------------------------------ | ---------------------------- |
+| Black  | `black --check --diff`               | Code formatting              |
+| isort  | `isort --check-only --profile black` | Import sorting               |
+| Flake8 | `flake8 --max-line-length=120`       | Style guide                  |
+| mypy   | `mypy auto_bedrock_chat_fastapi/`    | Type checking (non-blocking) |
 
 **Run locally:**
 
@@ -87,9 +88,9 @@ poetry run isort --profile black auto_bedrock_chat_fastapi/ tests/
 
 ### Security Job
 
-| Tool | Purpose |
-|------|---------|
-| Bandit | Scans Python code for security issues |
+| Tool   | Purpose                                       |
+| ------ | --------------------------------------------- |
+| Bandit | Scans Python code for security issues         |
 | Safety | Checks dependencies for known vulnerabilities |
 
 Reports are uploaded as artifacts (`bandit-report.json`, `safety-report.json`, 30-day retention).
@@ -106,6 +107,7 @@ pre-commit install
 ```
 
 **Hooks configured:**
+
 - Black, isort, Flake8 — format and lint Python
 - Markdown linting
 - YAML, JSON validation

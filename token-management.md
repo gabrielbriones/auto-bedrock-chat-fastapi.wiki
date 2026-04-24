@@ -47,15 +47,15 @@ preprocess_messages(history)
 
 All thresholds are configurable via `.env` or code:
 
-| Env Variable | Default | Description |
-|---|---|---|
-| `BEDROCK_SINGLE_MSG_LENGTH_THRESHOLD` | `500000` | Chars that trigger Stage 1 per-message truncation |
-| `BEDROCK_SINGLE_MSG_TRUNCATION_TARGET` | `425000` | Target chars after Stage 1 |
-| `BEDROCK_HISTORY_TOTAL_LENGTH_THRESHOLD` | `650000` | Total history chars that trigger Stage 2 |
-| `BEDROCK_HISTORY_MSG_LENGTH_THRESHOLD` | `100000` | Per-message threshold during Stage 2 |
-| `BEDROCK_HISTORY_MSG_TRUNCATION_TARGET` | `85000` | Per-message target during Stage 2 |
-| `BEDROCK_MAX_TRUNCATION_RECURSION` | `3` | Max recursion depth for safety-net halving |
-| `BEDROCK_ENABLE_AI_SUMMARIZATION` | `false` | Use AI summarization instead of plain truncation |
+| Env Variable                             | Default  | Description                                       |
+| ---------------------------------------- | -------- | ------------------------------------------------- |
+| `BEDROCK_SINGLE_MSG_LENGTH_THRESHOLD`    | `500000` | Chars that trigger Stage 1 per-message truncation |
+| `BEDROCK_SINGLE_MSG_TRUNCATION_TARGET`   | `425000` | Target chars after Stage 1                        |
+| `BEDROCK_HISTORY_TOTAL_LENGTH_THRESHOLD` | `650000` | Total history chars that trigger Stage 2          |
+| `BEDROCK_HISTORY_MSG_LENGTH_THRESHOLD`   | `100000` | Per-message threshold during Stage 2              |
+| `BEDROCK_HISTORY_MSG_TRUNCATION_TARGET`  | `85000`  | Per-message target during Stage 2                 |
+| `BEDROCK_MAX_TRUNCATION_RECURSION`       | `3`      | Max recursion depth for safety-net halving        |
+| `BEDROCK_ENABLE_AI_SUMMARIZATION`        | `false`  | Use AI summarization instead of plain truncation  |
 
 ### Example: Tighter Limits for Smaller Models
 
@@ -108,6 +108,7 @@ BEDROCK_SYSTEM_PROMPT="You are a helpful engineering assistant."
 ```
 
 **How it works:**
+
 1. The `MessagePreprocessor` detects a message exceeding the threshold
 2. It calls the LLM with a summarization prompt asking to preserve key facts, IDs, URLs, and data points
 3. If the summary fits within budget, it replaces the original message
@@ -115,11 +116,11 @@ BEDROCK_SYSTEM_PROMPT="You are a helpful engineering assistant."
 
 **AI Summarization defaults** (from `defaults.py`):
 
-| Constant | Value | Description |
-|---|---|---|
-| `DEFAULT_SUMMARIZATION_TEMPERATURE` | `0.7` | LLM temperature for summarization |
+| Constant                               | Value  | Description                                |
+| -------------------------------------- | ------ | ------------------------------------------ |
+| `DEFAULT_SUMMARIZATION_TEMPERATURE`    | `0.7`  | LLM temperature for summarization          |
 | `DEFAULT_SUMMARIZATION_MIN_MAX_TOKENS` | `1024` | Minimum max_tokens for summarization calls |
-| `DEFAULT_SUMMARIZATION_MIN_CHUNKS` | `3` | Minimum chunks when splitting content |
+| `DEFAULT_SUMMARIZATION_MIN_CHUNKS`     | `3`    | Minimum chunks when splitting content      |
 
 ---
 
@@ -132,6 +133,45 @@ add_bedrock_chat(app, max_conversation_messages=20)  # default: 20
 ```
 
 This removes the oldest messages (preserving the system message) when the history exceeds the count limit. It runs before the character-based truncation pipeline.
+
+---
+
+## Context Window Recovery Re-Preprocessing
+
+Even after the two-stage preprocessing pipeline runs, multi-round tool calls can accumulate enough content to exceed the model's token limit. JSON-heavy tool results tokenize at roughly 3.0 characters per token — worse than the ~3.3 chars/token the default character thresholds assume. This means a conversation that fits under the character thresholds can still exceed the 200K token limit.
+
+When this happens, `ChatManager` applies a two-step recovery:
+
+1. **Aggressive message reduction** — drops all but the system message and last 4 messages
+2. **Re-preprocessing with tightened thresholds** — re-runs the full two-stage pipeline with a `threshold_factor` of `0.8`, multiplying every threshold and target by that factor
+
+```
+Normal thresholds                  After threshold_factor=0.8
+─────────────────                  ──────────────────────────
+Single msg threshold:  500K chars  →  400K chars
+Single msg target:     425K chars  →  340K chars
+History total:         650K chars  →  520K chars
+History msg threshold: 100K chars  →   80K chars
+History msg target:     85K chars  →   68K chars
+```
+
+This catches oversized tool results that slipped under the normal Stage 1 threshold. For example, a 450K tool response passes the default 500K threshold, but after recovery it exceeds the tightened 400K threshold and gets truncated to 340K.
+
+```
+ContextWindowExceededError (Layer 1)
+│
+├── 1. Aggressive message reduction
+│      Keep: system msg + last 4 messages
+│      Drop: everything else
+│
+├── 2. Re-preprocess with threshold_factor=0.8
+│      Stage 1: catches tool results between 400K–500K
+│      Stage 2: catches total history between 520K–650K
+│
+└── 3. Retry LLM call (Layer 2)
+```
+
+The `threshold_factor` is internal and not user-configurable — it is hardcoded in `ChatManager._call_llm_with_recovery()`. Users can influence the effective thresholds indirectly by adjusting the base thresholds documented above.
 
 ---
 
